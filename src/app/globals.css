@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0a0908;
+  --color-basalt: #161412;
+  --color-limestone: #eae5dc;
+  --color-sand: #c8bfb0;
+  --color-terracotta: #c45a32;
+  --color-terracotta-dark: #9e4321;
+  --color-ink: #14120f;
+  --color-ink-muted: #46423b;
+
+  --font-display: "Syne", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+:root {
+  --svh: 100svh;
+  --global-pad: clamp(1.25rem, 3vw, 2.5rem);
+  --hairline-dark: rgba(234, 229, 220, 0.22);
+  --hairline-light: rgba(20, 18, 15, 0.2);
+}
+
+html {
+  box-sizing: border-box;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #0a0908;
+  color: #eae5dc;
+  font-family: var(--font-serif);
+  overflow-x: clip;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Pointer events handoff utility (from Palosanto reverse engineering) */
+.disable-all,
+.disable-all * {
+  pointer-events: none !important;
+}
+
+/* SplitType line clipping utility */
+.clip-lines .line {
+  overflow: clip;
+  display: block;
+}
+
+/* Hero sticky + --y parallax mechanics */
+.hero-section {
+  height: 200vh;
+  position: relative;
+  width: 100%;
+}
+
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  height: var(--svh);
+  width: 100%;
+  overflow: clip;
+}
+
+.hero-scroll-away {
+  translate: 0 var(--y, 0px);
+}
+
+.hero-split-left {
+  translate: calc(-56px * var(--progress, 0)) 0;
+}
+
+.hero-split-right {
+  translate: calc(56px * var(--progress, 0)) 0;
+}
+
+.hero-morph-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(
+    0 calc(50% * var(--p, 0)) 0 calc(50% * var(--p, 0))
+      round calc(6px * var(--border, 1))
+  );
+  translate: var(--x, 0px) var(--y, 0px);
+  will-change: transform, clip-path;
+}
+
+/* Brand Intro overlapping section + CSS-var Swiss hairlines (--p1..--p5) */
+.intro-section {
+  margin-top: 0;
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 1025px) {
+  .intro-section {
+    margin-top: -150vh;
+  }
+}
+
+.intro-aside-sticky {
+  position: relative;
+}
+
+@media (min-width: 1025px) {
+  .intro-aside-sticky {
+    position: sticky;
+    top: 0;
+    height: var(--svh);
+  }
+  .intro-aside-sticky::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: calc(100% * var(--p1, 1));
+    background-color: var(--hairline-dark);
+  }
+}
+
+.intro-aside-video {
+  position: relative;
+  overflow: clip;
+}
+
+.intro-aside-video .hero-morph-media {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  translate: 0 0 !important;
+  clip-path: inset(0) !important;
+}
+
+.intro-aside-meta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: calc(100% * var(--p3, 1));
+  background-color: var(--hairline-dark);
+}
+
+.intro-aside-meta::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  width: calc(100% * var(--p2, 1));
+  background-color: var(--hairline-dark);
+}
+
+.intro-mask-item {
+  overflow: clip;
+}
+
+@media (min-width: 1025px) {
+  .intro-mask-item > * {
+    display: inline-block;
+    translate: 0 calc(100% - 100% * var(--p5, 1));
+  }
+}
+
+.intro-figures-divider::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: calc(100% * var(--p4, 1));
+  background-color: var(--hairline-dark);
+}
+
+/* SVG non-scaling-stroke oval pill ("ballon" pattern) */
+.svg-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg-pill svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.svg-pill circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1px;
+  stroke-dasharray: var(--l, 314);
+  stroke-dashoffset: calc(var(--l, 314) * (1 - var(--line-p, 1)));
+}
+
+/* Editorial underline hover (right-to-left out, left-to-right in) */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.35s cubic-bezier(0.5, 1, 0.89, 1), left 0.35s cubic-bezier(0.5, 1, 0.89, 1);
+}
+
+.editorial-link:hover::after {
+  left: 0;
+  width: 100%;
+}
+
+/* Numbers sticky scale-to-dim backdrop */
+.numbers-bg-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: clip;
+  will-change: transform, opacity;
+}
+
+/* Footer curtain wrapper */
+.footer-curtain {
+  overflow: clip;
+  position: relative;
+}
+
+.footer-svg-parallax {
+  translate: 0 var(--y, 0%);
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .hero-section {
+    height: auto;
+  }
+  .hero-sticky {
+    position: relative;
+    height: auto;
+    min-height: 92vh;
+  }
+  .intro-section {
+    margin-top: 0 !important;
+  }
+  .hero-scroll-away,
+  .hero-split-left,
+  .hero-split-right,
+  .hero-morph-media,
+  .footer-svg-parallax {
+    translate: 0 0 !important;
+    clip-path: none !important;
+  }
+}
